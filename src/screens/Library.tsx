@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { FlatList, View } from 'react-native';
-import { Badge, Card, Chip, Input, Row, T } from '../components/ui';
+import { FlatList, ScrollView, View } from 'react-native';
+import { Badge, Card, Chip, IconTile, Input, Row, ScreenTitle, T } from '../components/ui';
+import { Icon } from '../components/Icon';
+import { CATEGORY_ICON } from '../components/catIcon';
 import { ExerciseModal } from '../components/ExerciseModal';
 import { CATEGORY_LABEL, Category, Exercise, EXERCISES, LEVEL_LABEL } from '../data/exercises';
 import { colors } from '../theme';
@@ -19,10 +21,10 @@ export default function Library() {
 
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ padding: 20, paddingBottom: 8, gap: 12 }}>
-        <T size={26} bold>مكتبة التمارين</T>
-        <Input value={q} onChangeText={setQ} placeholder="ابحث عن تمرين..." />
-        <Row style={{ flexWrap: 'wrap' }}>
+      <View style={{ paddingHorizontal: 20, paddingTop: 20, gap: 12 }}>
+        <ScreenTitle title="التمارين" subtitle={`${EXERCISES.length} تمرين بوزن الجسم`} />
+        <Input icon="search" value={q} onChangeText={setQ} placeholder="ابحث عن تمرين..." />
+        <Row gap={8} style={{ flexWrap: 'wrap' }}>
           <Chip label="الكل" active={cat === 'all'} onPress={() => setCat('all')} />
           {(Object.keys(CATEGORY_LABEL) as Category[]).map((c) => (
             <Chip key={c} label={CATEGORY_LABEL[c]} active={cat === c} onPress={() => setCat(c)} />
@@ -32,18 +34,22 @@ export default function Library() {
       <FlatList
         data={list}
         keyExtractor={(e) => e.id}
-        contentContainerStyle={{ padding: 20, paddingTop: 8, gap: 10, paddingBottom: 40 }}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ padding: 20, paddingTop: 14, gap: 10, paddingBottom: 120 }}
         ListEmptyComponent={<T muted center>لا توجد نتائج</T>}
         renderItem={({ item }) => (
-          <Card onPress={() => setEx(item)}>
-            <Row style={{ justifyContent: 'space-between' }}>
-              <T bold size={16} style={{ flex: 1 }}>{item.name}</T>
-              <Badge
-                label={LEVEL_LABEL[item.level]}
-                color={item.level === 'beginner' ? colors.cardAlt : item.level === 'intermediate' ? colors.primaryDark : '#6B4E16'}
-              />
+          <Card onPress={() => setEx(item)} style={{ padding: 14 }}>
+            <Row gap={14}>
+              <IconTile icon={CATEGORY_ICON[item.category]} size={46} tone={item.level === 'advanced' ? 'gold' : 'glass'} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <T weight="bold" size={16}>{item.name}</T>
+                <T muted size={12} numberOfLines={1}>{item.muscles}</T>
+              </View>
+              <View style={{ alignItems: 'center', gap: 6 }}>
+                <Badge label={LEVEL_LABEL[item.level]} tone={item.level === 'beginner' ? 'navy' : item.level === 'intermediate' ? 'glass' : 'gold'} />
+              </View>
+              <Icon name="next" size={18} color={colors.muted} />
             </Row>
-            <T muted size={13}>{CATEGORY_LABEL[item.category]} · {item.muscles}</T>
           </Card>
         )}
       />

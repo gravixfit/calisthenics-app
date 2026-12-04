@@ -36,9 +36,9 @@ export function ProfileForm({ initial, onSave, saveLabel }: { initial?: Profile 
         </Row>
       </View>
       <Row gap={10}>
-        <View style={{ flex: 1 }}><Input label="العمر" value={age} onChangeText={setAge} keyboardType="number-pad" placeholder="25" /></View>
-        <View style={{ flex: 1 }}><Input label="الطول (سم)" value={height} onChangeText={setHeight} keyboardType="number-pad" placeholder="175" /></View>
-        <View style={{ flex: 1 }}><Input label="الوزن (كغ)" value={weight} onChangeText={setWeight} keyboardType="decimal-pad" placeholder="75" /></View>
+        <View style={{ flex: 1, minWidth: 0 }}><Input label="العمر" value={age} onChangeText={setAge} keyboardType="number-pad" placeholder="25" /></View>
+        <View style={{ flex: 1, minWidth: 0 }}><Input label="الطول (سم)" value={height} onChangeText={setHeight} keyboardType="number-pad" placeholder="175" /></View>
+        <View style={{ flex: 1, minWidth: 0 }}><Input label="الوزن (كغ)" value={weight} onChangeText={setWeight} keyboardType="decimal-pad" placeholder="75" /></View>
       </Row>
       <View style={{ gap: 6 }}>
         <T muted size={13}>مستوى النشاط اليومي</T>
