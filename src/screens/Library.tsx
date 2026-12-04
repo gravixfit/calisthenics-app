@@ -40,7 +40,7 @@ export default function Library() {
               <T bold size={16} style={{ flex: 1 }}>{item.name}</T>
               <Badge
                 label={LEVEL_LABEL[item.level]}
-                color={item.level === 'beginner' ? colors.primaryDark : item.level === 'intermediate' ? '#92400E' : '#7F1D1D'}
+                color={item.level === 'beginner' ? colors.cardAlt : item.level === 'intermediate' ? colors.primaryDark : '#6B4E16'}
               />
             </Row>
             <T muted size={13}>{CATEGORY_LABEL[item.category]} · {item.muscles}</T>

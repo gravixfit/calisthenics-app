@@ -107,7 +107,7 @@ export default function Session({ programId, dayIndex, onExit }: { programId: st
                       backgroundColor: d ? colors.primary : colors.cardAlt, borderWidth: 1, borderColor: colors.border,
                     }}
                   >
-                    <T bold center style={{ color: d ? '#05200F' : colors.text }}>{d ? '✓' : j + 1}</T>
+                    <T bold center style={{ color: d ? colors.onPrimary : colors.text }}>{d ? '✓' : j + 1}</T>
                   </Pressable>
                 ))}
               </Row>

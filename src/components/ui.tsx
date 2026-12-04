@@ -48,7 +48,7 @@ export function Button({ title, onPress, variant = 'primary', style, disabled }:
       accessibilityRole="button"
       style={({ pressed }) => [styles.btn, { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.8 : 1 }, style]}
     >
-      <Text style={[styles.btnText, variant === 'primary' && { color: '#05200F' }]}>{title}</Text>
+      <Text style={[styles.btnText, variant === 'primary' && { color: colors.onPrimary }]}>{title}</Text>
     </Pressable>
   );
 }
@@ -56,7 +56,7 @@ export function Button({ title, onPress, variant = 'primary', style, disabled }:
 export function Chip({ label, active, onPress }: { label: string; active?: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} style={[styles.chip, active && { backgroundColor: colors.primary, borderColor: colors.primary }]}>
-      <Text style={[styles.chipText, active && { color: '#05200F', fontWeight: '700' }]}>{label}</Text>
+      <Text style={[styles.chipText, active && { color: colors.onPrimary, fontWeight: '700' }]}>{label}</Text>
     </Pressable>
   );
 }
