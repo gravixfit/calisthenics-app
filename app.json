@@ -30,7 +30,15 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "كاليسثنكس برو",
+      "shortName": "كاليسثنكس",
+      "themeColor": "#0A1628",
+      "backgroundColor": "#0A1628",
+      "lang": "ar"
+    },
+    "experiments": {
+      "baseUrl": "/calisthenics-app"
     }
   }
 }
