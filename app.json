@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "كاليسثنكس برو",
-    "slug": "calisthenics-pro",
+    "name": "Gravix",
+    "slug": "gravix",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -12,7 +12,7 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.yourname.calisthenicspro",
+      "bundleIdentifier": "com.gravix.app",
       "buildNumber": "1",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -20,7 +20,7 @@
       }
     },
     "android": {
-      "package": "com.yourname.calisthenicspro",
+      "package": "com.gravix.app",
       "adaptiveIcon": {
         "backgroundColor": "#0A1628",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -31,8 +31,8 @@
     },
     "web": {
       "favicon": "./assets/favicon.png",
-      "name": "كاليسثنكس برو",
-      "shortName": "كاليسثنكس",
+      "name": "Gravix",
+      "shortName": "Gravix",
       "themeColor": "#0A1628",
       "backgroundColor": "#0A1628",
       "lang": "ar"
